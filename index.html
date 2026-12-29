@@ -3,89 +3,105 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>11stert.cv — 巨构世界观导航 Wiki</title>
-  <meta name="description" content="巨构世界观导航 Wiki 框架与私人入口预留架构。" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23090d16'/%3E%3Cpath d='M16 46V18h32v28H16zm6-6h20V24H22v16z' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Cpath d='M32 18v28M16 32h32' stroke='%2338bdf8' stroke-width='1.5' stroke-opacity='0.55'/%3E%3C/svg%3E" />
+  <title>11stert.cv — 雾过青堰 · 巨构世界观导航 Wiki & 作品门户</title>
+  <meta name="description" content="11stert.cv：巨构世界观导航 Wiki、可互动二维地图、3D 实机影像档案，以及 HTML5 游戏公开入口。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1d24'/%3E%3Cpath d='M14 44a18 18 0 0 1 36 0' fill='none' stroke='%23f3e6cc' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M22 44a10 10 0 0 1 20 0' fill='none' stroke='%23e89b5a' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='12' y1='49' x2='52' y2='49' stroke='%23f3e6cc' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button class="icon-btn mobile-only" id="menuToggle" type="button" aria-label="打开导航目录">☰</button>
-      <a class="brand" href="#/overview">
-        <span class="brand-sigil" aria-hidden="true">⊞</span>
+      <button class="icon-btn mobile-only" id="menuToggle" type="button" aria-label="展开目录">☰</button>
+      <a class="brand" href="#/home">
+        <span class="brand-sigil" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 17a8 8 0 0 1 16 0" stroke-linecap="round"/>
+            <path d="M8 17a4 4 0 0 1 8 0" stroke="#e89b5a" stroke-linecap="round"/>
+            <line x1="3" y1="20" x2="21" y2="20" stroke-linecap="round"/>
+          </svg>
+        </span>
         <span class="brand-name">11stert.cv</span>
-        <span class="brand-sub">ARCHIVE FRAMEWORK</span>
+        <span class="brand-sub">THE MIST LINE</span>
       </a>
     </div>
 
-    <div class="topbar-center">
-      <button class="search-trigger" id="searchOpen" type="button">
-        <span class="search-label">检索词条、编号或标签…</span>
-        <kbd>Ctrl K</kbd>
-      </button>
-    </div>
+    <nav class="mode-tabs" id="modeTabs" aria-label="主导航">
+      <a href="#/home" data-mode="home">总览</a>
+      <a href="#/map" data-mode="map">互动地图</a>
+      <a href="#/wiki/overview" data-mode="wiki">世界观 Wiki</a>
+      <a href="#/gallery" data-mode="gallery">3D 实机图</a>
+    </nav>
 
     <div class="topbar-right">
+      <button class="search-trigger" id="searchOpen" type="button" title="全局检索（Ctrl + K）">
+        <span>检索</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <a class="icon-btn" href="https://github.com/11stert" target="_blank" rel="noopener noreferrer" title="GitHub 主页">GitHub</a>
       <button class="portal-btn" id="portalOpen" type="button" title="私人登录站点入口（预留）">
         <span class="portal-dot"></span>
         <span>Private</span>
       </button>
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换明暗主题">Light</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换主题">Light</button>
     </div>
   </header>
 
-  <div class="shell">
+  <!-- VIEW 1: HOME HUB -->
+  <section id="viewHome" class="view-page" hidden></section>
+
+  <!-- VIEW 2: INTERACTIVE 2D MAP -->
+  <section id="viewMap" class="view-map" hidden></section>
+
+  <!-- VIEW 3: WIKI 3-COLUMN READER -->
+  <section id="viewWiki" class="shell" hidden>
     <aside class="sidebar" id="sidebar" aria-label="世界观目录树">
       <div class="sidebar-meta">
-        <span class="mono-label">WORLD INDEX</span>
-        <span class="mono-badge" id="entryCount">0 条目</span>
+        <span class="mono-label">WORLD ARCHIVE</span>
+        <span class="mono-badge" id="entryCount">0 词条</span>
       </div>
       <nav id="sidebarNav" class="sidebar-nav"></nav>
       <div class="sidebar-foot">
-        <div class="foot-row">
-          <span>状态</span>
-          <span class="status-ok">骨架就绪</span>
-        </div>
-        <div class="foot-row">
-          <span>数据文件</span>
-          <code>assets/content.js</code>
-        </div>
+        <div class="foot-row"><span>基准版本</span><code>V1.0 · V0.1图集</code></div>
+        <div class="foot-row"><span>设定标注</span><span class="status-ok">已确认 / 暂定 / 留白</span></div>
       </div>
     </aside>
-
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-    <main class="content" id="mainContent">
+    <main class="content">
       <div class="breadcrumb" id="breadcrumb"></div>
       <article class="article" id="articleView"></article>
-      <nav class="pager" id="pagerNav" aria-label="上下词条导航"></nav>
+      <nav class="pager" id="pagerNav" aria-label="上下词条"></nav>
     </main>
 
     <aside class="toc-rail" aria-label="本页大纲">
-      <div class="toc-title">本页结构</div>
+      <div class="toc-title">本页大纲</div>
       <ul class="toc-list" id="tocList"></ul>
       <div class="toc-card">
-        <div class="toc-card-title">空间架构预留</div>
-        <p>公开词条由主站承载；私人登录服务建议部署在独立私有子域名并启用登录门禁。</p>
+        <div class="toc-card-title">档案状态说明</div>
+        <p><span class="st-dot ok"></span><strong>已确认</strong>：世界观核心基线</p>
+        <p><span class="st-dot warn"></span><strong>暂定</strong>：试算坐标与工作草案</p>
+        <p><span class="st-dot mute"></span><strong>留白</strong>：严禁补全的核心谜题</p>
       </div>
     </aside>
-  </div>
+  </section>
 
-  <!-- Search Modal -->
+  <!-- VIEW 4: 3D SCREENSHOT GALLERY -->
+  <section id="viewGallery" class="view-page" hidden></section>
+
+  <!-- Global Search Modal -->
   <div class="modal-backdrop" id="searchModal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-label="词条检索">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="全局检索">
       <div class="modal-search-bar">
-        <input id="searchInput" type="search" placeholder="输入关键词、编号（如 SEC-01）或分类…" autocomplete="off" />
+        <input id="searchInput" type="search" placeholder="搜索 Wiki 词条、地图节点（如 B5 / 青堰水坝）或实机截图…" autocomplete="off" />
         <button class="icon-btn" id="searchClose" type="button">ESC</button>
       </div>
       <div class="search-results" id="searchResults"></div>
     </div>
   </div>
 
-  <!-- Private Portal Placeholder Modal -->
+  <!-- Private Portal Modal -->
   <div class="modal-backdrop" id="portalModal" hidden>
-    <div class="modal modal-narrow" role="dialog" aria-modal="true" aria-label="私人登录入口预留">
+    <div class="modal modal-narrow" role="dialog" aria-modal="true" aria-label="私人登录站点入口预留">
       <div class="modal-head">
         <div>
           <div class="mono-label">RESTRICTED ZONE · RESERVED</div>
@@ -95,38 +111,58 @@
       </div>
       <div class="modal-body">
         <p class="muted">
-          此处为私人登录型网站预留的快捷入口面板。当前尚未绑定任何私人子域名，也不会在公开静态代码中存放任何凭证或私有地址。
+          此面板用于预留私人登录型子域名入口。公开静态代码中不包含任何私有地址、凭证或个人隐私信息。
         </p>
         <div class="slot-list">
           <div class="slot-item">
             <div>
-              <div class="slot-name">私人导航 / 常用工具台</div>
-              <div class="slot-host">预留子域名 · 独立私有仓库 + 登录门禁</div>
+              <div class="slot-name">私人导航 / 登录台</div>
+              <div class="slot-host">独立私有子域名 · Private 仓库 + 登录验证中间件</div>
             </div>
-            <span class="slot-pill">待接入</span>
+            <span class="slot-pill">预留</span>
           </div>
           <div class="slot-item">
             <div>
-              <div class="slot-name">私密创作草稿 / 设定后台</div>
-              <div class="slot-host">预留子域名 · 未公开设定与大纲区</div>
+              <div class="slot-name">私密创作大纲 / 草稿库</div>
+              <div class="slot-host">独立私有子域名 · 未公开设定与章节草稿区</div>
             </div>
-            <span class="slot-pill">待接入</span>
+            <span class="slot-pill">预留</span>
           </div>
           <div class="slot-item">
             <div>
-              <div class="slot-name">自托管服务隧道入口</div>
-              <div class="slot-host">预留子域名 · Cloudflare Tunnel 映射</div>
+              <div class="slot-name">自托管服务隧道</div>
+              <div class="slot-host">独立私有子域名 · Cloudflare Tunnel 映射</div>
             </div>
-            <span class="slot-pill">待接入</span>
+            <span class="slot-pill">预留</span>
           </div>
-        </div>
-        <div class="modal-note">
-          后续只需新建一个 Private GitHub 仓库并挂到 Cloudflare Pages（配合 Functions 登录验证中间件），即可把入口链接到专属子域名。
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Lightbox Modal -->
+  <div class="lightbox-backdrop" id="lightbox" hidden>
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <div class="lightbox-caption">
+          <span class="mono-badge" id="lbTag"></span>
+          <strong id="lbTitle"></strong>
+          <span class="muted" id="lbDesc"></span>
+        </div>
+        <div class="lightbox-actions">
+          <a class="icon-btn" id="lbMapLink" href="#/map" hidden>在地图中查看 →</a>
+          <button class="icon-btn" id="lbPrev" type="button" aria-label="上一张">←</button>
+          <button class="icon-btn" id="lbNext" type="button" aria-label="下一张">→</button>
+          <button class="icon-btn" id="lbClose" type="button" aria-label="关闭">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lbImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/map-data.js"></script>
   <script src="assets/content.js"></script>
   <script src="assets/app.js"></script>
 </body>
