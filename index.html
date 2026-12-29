@@ -3,173 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>11stert.cv</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-opacity='0.65'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f8fafc' font-family='monospace' font-weight='700' font-size='26'%3E11%3C/text%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --bg: #080c14;
-      --card: rgba(15, 23, 42, 0.62);
-      --grid: rgba(148, 163, 184, 0.06);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-hover: rgba(56, 189, 248, 0.45);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --emerald: #34d399;
-      --emerald-soft: rgba(52, 211, 153, 0.14);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --card: rgba(255, 255, 255, 0.88);
-      --grid: rgba(15, 23, 42, 0.05);
-      --border: rgba(15, 23, 42, 0.1);
-      --border-hover: rgba(2, 132, 199, 0.42);
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
-      --emerald: #059669;
-      --emerald-soft: rgba(5, 150, 105, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: var(--font-sans);
-      color: var(--text);
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.12), transparent 38%),
-        radial-gradient(circle at 80% 80%, rgba(52, 211, 153, 0.08), transparent 36%),
-        linear-gradient(var(--grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .theme-btn {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .theme-btn:hover {
-      border-color: var(--border-hover);
-      color: var(--text);
-    }
-
-    main {
-      width: 100%;
-      max-width: 460px;
-      padding: 40px 32px;
-      border-radius: 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      text-align: center;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      margin-bottom: 20px;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-    }
-
-    h1 {
-      font-family: var(--font-mono);
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    p {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 26px;
-    }
-
-    a.btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 20px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      transition: border-color 0.2s, transform 0.15s;
-    }
-
-    a.btn:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-1px);
-    }
-  </style>
+  <title>11stert.cv — 巨构世界观导航 Wiki</title>
+  <meta name="description" content="巨构世界观导航 Wiki 框架与私人入口预留架构。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23090d16'/%3E%3Cpath d='M16 46V18h32v28H16zm6-6h20V24H22v16z' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Cpath d='M32 18v28M16 32h32' stroke='%2338bdf8' stroke-width='1.5' stroke-opacity='0.55'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-  <button class="theme-btn" id="themeToggle" type="button">Light</button>
-  <main>
-    <div class="pill"><span class="dot"></span><span>ONLINE</span></div>
-    <h1>11stert.cv</h1>
-    <p>Coming soon.</p>
-    <a class="btn" href="https://github.com/11stert" target="_blank" rel="noopener noreferrer">GitHub →</a>
-  </main>
-  <script>
-    (function () {
-      const root = document.documentElement;
-      const btn = document.getElementById("themeToggle");
-      const saved = localStorage.getItem("theme");
-      const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn mobile-only" id="menuToggle" type="button" aria-label="打开导航目录">☰</button>
+      <a class="brand" href="#/overview">
+        <span class="brand-sigil" aria-hidden="true">⊞</span>
+        <span class="brand-name">11stert.cv</span>
+        <span class="brand-sub">ARCHIVE FRAMEWORK</span>
+      </a>
+    </div>
 
-      function apply(theme) {
-        root.setAttribute("data-theme", theme);
-        btn.textContent = theme === "light" ? "Dark" : "Light";
-      }
+    <div class="topbar-center">
+      <button class="search-trigger" id="searchOpen" type="button">
+        <span class="search-label">检索词条、编号或标签…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
 
-      apply(saved || (prefersLight ? "light" : "dark"));
-      btn.addEventListener("click", function () {
-        const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-        localStorage.setItem("theme", next);
-        apply(next);
-      });
-    })();
-  </script>
+    <div class="topbar-right">
+      <button class="portal-btn" id="portalOpen" type="button" title="私人登录站点入口（预留）">
+        <span class="portal-dot"></span>
+        <span>Private</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换明暗主题">Light</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="世界观目录树">
+      <div class="sidebar-meta">
+        <span class="mono-label">WORLD INDEX</span>
+        <span class="mono-badge" id="entryCount">0 条目</span>
+      </div>
+      <nav id="sidebarNav" class="sidebar-nav"></nav>
+      <div class="sidebar-foot">
+        <div class="foot-row">
+          <span>状态</span>
+          <span class="status-ok">骨架就绪</span>
+        </div>
+        <div class="foot-row">
+          <span>数据文件</span>
+          <code>assets/content.js</code>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="content" id="mainContent">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <article class="article" id="articleView"></article>
+      <nav class="pager" id="pagerNav" aria-label="上下词条导航"></nav>
+    </main>
+
+    <aside class="toc-rail" aria-label="本页大纲">
+      <div class="toc-title">本页结构</div>
+      <ul class="toc-list" id="tocList"></ul>
+      <div class="toc-card">
+        <div class="toc-card-title">空间架构预留</div>
+        <p>公开词条由主站承载；私人登录服务建议部署在独立私有子域名并启用登录门禁。</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="searchModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="词条检索">
+      <div class="modal-search-bar">
+        <input id="searchInput" type="search" placeholder="输入关键词、编号（如 SEC-01）或分类…" autocomplete="off" />
+        <button class="icon-btn" id="searchClose" type="button">ESC</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Private Portal Placeholder Modal -->
+  <div class="modal-backdrop" id="portalModal" hidden>
+    <div class="modal modal-narrow" role="dialog" aria-modal="true" aria-label="私人登录入口预留">
+      <div class="modal-head">
+        <div>
+          <div class="mono-label">RESTRICTED ZONE · RESERVED</div>
+          <h3>私人登录站点入口</h3>
+        </div>
+        <button class="icon-btn" id="portalClose" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">
+          此处为私人登录型网站预留的快捷入口面板。当前尚未绑定任何私人子域名，也不会在公开静态代码中存放任何凭证或私有地址。
+        </p>
+        <div class="slot-list">
+          <div class="slot-item">
+            <div>
+              <div class="slot-name">私人导航 / 常用工具台</div>
+              <div class="slot-host">预留子域名 · 独立私有仓库 + 登录门禁</div>
+            </div>
+            <span class="slot-pill">待接入</span>
+          </div>
+          <div class="slot-item">
+            <div>
+              <div class="slot-name">私密创作草稿 / 设定后台</div>
+              <div class="slot-host">预留子域名 · 未公开设定与大纲区</div>
+            </div>
+            <span class="slot-pill">待接入</span>
+          </div>
+          <div class="slot-item">
+            <div>
+              <div class="slot-name">自托管服务隧道入口</div>
+              <div class="slot-host">预留子域名 · Cloudflare Tunnel 映射</div>
+            </div>
+            <span class="slot-pill">待接入</span>
+          </div>
+        </div>
+        <div class="modal-note">
+          后续只需新建一个 Private GitHub 仓库并挂到 Cloudflare Pages（配合 Functions 登录验证中间件），即可把入口链接到专属子域名。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/content.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
