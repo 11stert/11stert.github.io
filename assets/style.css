@@ -1468,3 +1468,61 @@ code {
   }
   .pager-btn.next { grid-column: 1; text-align: left; }
 }
+
+.map-pin { transform: translate(-50%,-50%) scale(var(--point-factor,1)); }
+.map-pin:hover, .map-pin.selected, .map-pin.measure-picked {
+  transform: translate(-50%,-50%) scale(calc(var(--point-factor,1) * 1.13));
+}
+@media (max-width: 560px) {
+  .map-pin.measure-picked .pin-tip { display: none; }
+}
+/* Keep the six map tabs, selected point and photograph return links usable on a phone. */
+@media (max-width: 960px) {
+  .view-map { grid-template-columns: minmax(0, 1fr); }
+  .map-stage-col, .map-inspector, .map-toolbar, .map-tools { min-width: 0; }
+  .map-tools { flex-wrap: wrap; }
+  .map-viewport { touch-action: none; }
+  .map-hud-bar { max-width: calc(100% - 28px); pointer-events: none; }
+  .map-hud-bar span:last-child { display: none; }
+  .measure-banner { max-width: calc(100% - 24px); width: max-content; white-space: normal; border-radius: 12px; pointer-events: none; }
+  .hero-inner { padding-bottom: 78px; }
+}
+@media (max-width: 820px) {
+  :root { --topbar-h: 100px; }
+  .topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 45px 43px; gap: 2px 6px; padding: 4px 10px 6px; }
+  .topbar-left { grid-row: 1; grid-column: 1; gap: 6px; }
+  .topbar-right { grid-row: 1; grid-column: 2; gap: 5px; }
+  .topbar .icon-btn, .topbar .portal-btn, .topbar .search-trigger { white-space: nowrap; padding: 6px 7px; }
+  .mode-tabs { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; justify-content: space-around; }
+  .mode-tabs a { text-align: center; padding: 5px 6px; }
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .modal-backdrop, .lightbox-backdrop { grid-template-columns: minmax(0, 1fr); padding: 16px 10px; align-items: center; }
+  .modal, .lightbox-inner { min-width: 0; max-width: 100%; max-height: 92dvh; overflow-y: auto; }
+  .modal-head, .modal-body { padding: 14px; }
+  .modal-search-bar input, .slot-item > div { min-width: 0; }
+  .slot-host { overflow-wrap: anywhere; }
+  .lightbox-actions { flex-wrap: wrap; }
+  .lightbox-stage { flex: 0 0 auto; padding: 6px; }
+  .lightbox-stage img { max-height: 55dvh; }
+}
+@media (max-width: 560px) {
+  .brand-sigil { display: none; }
+  .topbar .brand-name { font-size: 13px; }
+  .hero-inner { padding: 23px 20px 74px; }
+  .hero-switch { left: 18px; bottom: 20px; right: auto; gap: 5px; flex-wrap: wrap; }
+  .hero-switch button { padding: 6px 8px; }
+  .hero-inner h1 { font-size: clamp(22px,6.7vw,32px); letter-spacing: .03em; }
+  .hub-head { flex-wrap: wrap; gap: 4px 10px; }
+  .map-toolbar { padding: 8px; }
+  .map-stage-col { min-height: 515px; }
+  .map-hud-bar { font-size: 10px; }
+  .map-inspector { padding: 16px; }
+  .sheet-tab, .tool-btn { padding: 5px 8px; }
+}
+@media (max-width: 360px) {
+  .topbar .icon-btn, .topbar .portal-btn, .topbar .search-trigger { font-size: 11px; padding: 6px 4px; }
+  .topbar { padding-inline: 5px; }
+  .topbar-right { gap: 3px; }
+  .mode-tabs a { padding-inline: 3px; }
+  .hero-switch button { padding-inline: 5px; font-size: 10px; }
+}

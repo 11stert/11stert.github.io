@@ -39,9 +39,9 @@
   // State
   let heroIndex = 0;
   const heroSlides = [
-    { img: "media/shots/dam-cover.jpg", label: "青堰 · 晨雾", kicker: "THE MIST LINE  /  01 · 青堰水坝" },
-    { img: "media/shots/coverB.jpg", label: "环桥 · 晚霞", kicker: "THE MIST LINE  /  02 · 环桥塔群" },
-    { img: "media/shots/dam-night.jpg", label: "坝区 · 夜景", kicker: "THE MIST LINE  /  03 · 堰林鸟瞰" }
+    { img: "media/shots/silver-valley.webp", label: "青堰 · 窗前", kicker: "THE MIST LINE  /  01 · 青堰窗前" },
+    { img: "media/shots/river-towers.webp", label: "环桥 · 晚霞", kicker: "THE MIST LINE  /  02 · 环桥塔群" },
+    { img: "media/shots/south-rain.webp", label: "南口 · 雨天", kicker: "THE MIST LINE  /  03 · 南口候车" }
   ];
 
   let mapState = {
@@ -112,11 +112,11 @@
   // ==================== HOME VIEW ====================
   function renderHome() {
     const slide = heroSlides[heroIndex];
-    const featuredShots = ["dam-cover", "coverB", "gardenG", "gardenB"]
+    const featuredShots = ["west-door", "lake-door", "south-rain", "silver-valley"]
       .map((id) => shotMap.get(id))
       .filter(Boolean);
 
-    const wikiHighlights = ["overview", "geo-macro", "geo-huanqiao", "geo-yanlin", "soc-legacy", "soc-academy", "tec-terminal", "tec-shenbing"]
+    const wikiHighlights = ["overview", "geo-transit", "nar-west", "nar-lake", "nar-growth", "nar-walks", "soc-academy", "tec-terminal", "geo-huanqiao", "geo-yanlin", "soc-legacy", "tec-shenbing"]
       .map((id) => entryMap.get(id))
       .filter(Boolean);
 
@@ -127,7 +127,7 @@
         '<div class="hero-inner">' +
           '<div class="hero-kicker" id="heroKicker">' + esc(slide.kicker) + "</div>" +
           "<h1>雾过青堰 · 巨构世界</h1>" +
-          "<p>以自然水库、峡谷与森林为母体的半架空青少年巨构世界观导航 Wiki，集成五幅官方地理图集可互动二维地图、词条检索库与 3D 实机影像档案。</p>" +
+          "<p>从西塔的一张上铺，到青堰窗前的胶卷。翻阅巨构世界的生活档案，沿六幅互动地图看两地，也可以从一张实景图开始。</p>" +
           '<div class="hero-actions">' +
             '<a class="btn btn-primary" href="#/map">进入可互动二维地图 →</a>' +
             '<a class="btn btn-ghost" href="#/wiki/overview">浏览世界观 Wiki</a>' +
@@ -172,7 +172,7 @@
       "</div>" +
 
       '<div class="hub-section">' +
-        '<div class="hub-head"><h2>世界观导航 Wiki 快捷入口</h2><span>V1.0 总纲 · ' + wiki.entries.length + " 篇核心词条</span></div>" +
+        '<div class="hub-head"><h2>世界观导航 Wiki 快捷入口</h2><span>V1.1 总纲 · ' + wiki.entries.length + " 篇核心词条</span></div>" +
         '<div class="feature-grid">' +
           wikiHighlights
             .map(
@@ -244,10 +244,10 @@
       if (mapState.measureA && mapState.measureB) {
         const res = computeBearing(mapState.measureA, mapState.measureB);
         measureText =
-          "方位测距：" + esc(mapState.measureA.name) + " → " + esc(mapState.measureB.name) +
-          " ｜ 直线 " + res.dist + " km · 方位 " + res.deg + "° (" + res.label + ") · 仅提供方位与距离";
+          "测距　" + esc(mapState.measureA.name) + " → " + esc(mapState.measureB.name) +
+          " ｜ 直线 " + res.dist + " km · 方位 " + res.deg + "° (" + res.label + ") · 仅供本图参考";
       } else if (mapState.measureA) {
-        measureText = "已选起点「" + esc(mapState.measureA.name) + "」，请点击地图上第二个地标测算方位与直线距离";
+        measureText = "已选起点「" + esc(mapState.measureA.name) + "」，请点击地图上第二个地标测算本图的方位与直线距离";
       } else {
         measureText = "方位测距模式：依次点击任意两个地标（模拟终端“只给方向与直线距离”）";
       }
@@ -256,18 +256,13 @@
     // Build SVG overlay (R2 line or measure sightline)
     let svgLines = "";
     if (sheet.id === "overview" && mapState.showRoute) {
-      const r2Ids = ["yanlin", "dam", "zhongxia", "huigu", "huanqiao", "beiji"];
+      const r2Ids = ["dam", "zhongxia", "huigu", "nanyuan", "huanqiao"];
       const pts = r2Ids
         .map((id) => sheet.pins.find((p) => p.id === id))
         .filter(Boolean)
         .map((p) => p.x + "," + p.y)
         .join(" ");
       svgLines += '<polyline points="' + pts + '" fill="none" stroke="#e89b5a" stroke-width="0.45" stroke-dasharray="1.1 0.8" opacity="0.88" />';
-      const hg = sheet.pins.find((p) => p.id === "huigu");
-      const ny = sheet.pins.find((p) => p.id === "nanyuan");
-      if (hg && ny) {
-        svgLines += '<line x1="' + hg.x + '" y1="' + hg.y + '" x2="' + ny.x + '" y2="' + ny.y + '" stroke="#58b897" stroke-width="0.35" stroke-dasharray="0.8 0.7" opacity="0.85" />';
-      }
     }
     if (mapState.measureMode && sheet.measurable && mapState.measureA && mapState.measureB) {
       svgLines +=
@@ -306,7 +301,7 @@
           "</div>" +
           '<div class="map-tools">' +
             (sheet.id === "overview"
-              ? '<button type="button" class="tool-btn' + (mapState.showRoute ? " active" : "") + '" id="toggleRoute">环线叠加</button>'
+              ? '<button type="button" class="tool-btn' + (mapState.showRoute ? " active" : "") + '" id="toggleRoute">环线局部</button>'
               : "") +
             (sheet.measurable
               ? '<button type="button" class="tool-btn' + (mapState.measureMode ? " active" : "") + '" id="toggleMeasure">方位测距</button>'
@@ -346,7 +341,7 @@
 
         '<div class="inspector-kv">' +
           '<div class="kv-box"><small>高程 / 尺度</small><strong>' + esc(pin.elev || "—") + "</strong></div>" +
-          '<div class="kv-box"><small>暂定坐标</small><strong>' + (pin.km ? "(" + pin.km[0] + ", " + pin.km[1] + ") km" : "局部网格") + "</strong></div>" +
+          '<div class="kv-box"><small>图面坐标</small><strong>' + (pin.km ? "(" + pin.km[0] + ", " + pin.km[1] + ") km" : "局部网格") + "</strong></div>" +
         "</div>" +
 
         '<p class="inspector-desc">' + esc(pin.summary) + "</p>" +
@@ -396,6 +391,7 @@
     const canvas = document.getElementById("mapCanvas");
     const zoomLabel = document.getElementById("zoomLabel");
     if (!canvas) return;
+    canvas.style.setProperty("--point-factor", Math.min(4.5, Math.max(0.75, 0.88 / mapState.scale)));
     canvas.style.transform = "translate(" + mapState.tx + "px, " + mapState.ty + "px) scale(" + mapState.scale + ")";
     if (zoomLabel) zoomLabel.textContent = Math.round(mapState.scale * 100) + "%";
   }
@@ -407,7 +403,8 @@
     if (!rect.width || !rect.height) return;
     const pad = 42;
     const scale = Math.min((rect.width - pad) / sheet.width, (rect.height - pad) / sheet.height, 1.15);
-    mapState.scale = Math.max(0.35, scale);
+    mapState.fitFloor = Math.min(0.35, Math.max(0.1, scale));
+    mapState.scale = Math.max(mapState.fitFloor, scale);
     mapState.tx = (rect.width - sheet.width * mapState.scale) / 2;
     mapState.ty = (rect.height - sheet.height * mapState.scale) / 2;
     applyMapTransform();
@@ -435,7 +432,7 @@
         const nextId = btn.getAttribute("data-jump-sheet");
         const nextSheet = sheetMap.get(nextId);
         mapState.sheetId = nextId;
-        mapState.pinId = nextSheet.pins[0].id;
+        mapState.pinId = nextSheet.pins.find((p) => p.id === "r2-" + pin.id)?.id || nextSheet.pins[0].id;
         mapState.measureMode = false;
         mapState.measureA = null;
         mapState.measureB = null;
@@ -514,7 +511,7 @@
       const rect = vp.getBoundingClientRect();
       const ox = cx != null ? cx - rect.left : rect.width / 2;
       const oy = cy != null ? cy - rect.top : rect.height / 2;
-      const next = Math.min(3.2, Math.max(0.35, mapState.scale * factor));
+      const next = Math.min(3.2, Math.max(mapState.fitFloor || 0.1, mapState.scale * factor));
       const ratio = next / mapState.scale;
       mapState.tx = ox - (ox - mapState.tx) * ratio;
       mapState.ty = oy - (oy - mapState.ty) * ratio;
@@ -770,6 +767,7 @@
   }
 
   function route() {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     const raw = window.location.hash || "#/home";
     const [pathPart, queryPart] = raw.replace(/^#\/?/, "").split("?");
     const segments = pathPart.split("/").filter(Boolean);
@@ -778,6 +776,10 @@
 
     if (head === "map") {
       if (params.get("sheet") && sheetMap.has(params.get("sheet"))) {
+        if (mapState.sheetId !== params.get("sheet")) {
+          mapState.measureMode = false;
+          mapState.measureA = mapState.measureB = null;
+        }
         mapState.sheetId = params.get("sheet");
       }
       if (params.get("pin")) {
