@@ -61,5 +61,5 @@ function chime(n,d=.12){if(!interval||!ac)return;const s=ac.createOscillator(),v
 function music(){const notes=[76,79,83,86,83,79,74,76,72,76,79,83,81,79,76,74,69,72,76,79,83,81,79,76,74,78,81,86,83,79,78,74];if(beat%4===0)chime([55,59,48,55,45,52,50,57][beat/4],.075);chime(notes[beat],.065);beat=(beat+1)%32}
 $('sound').onclick=e=>{e.stopPropagation();if(interval){clearInterval(interval);interval=null;ac.suspend()}else{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();interval=setInterval(music,360);music()}$('sound').setAttribute('aria-pressed',String(!!interval))};
 $('card').onclick=e=>{boom(e.clientX/innerWidth*W,e.clientY/innerHeight*H,true,0,1);chime(88)};
-$('letter').onclick=e=>{e.stopPropagation();mode=(mode+1)%poses.length;frame=-1;start=performance.now();boom(W*.5,H*.415,true,0,1);chime(86);$('card').querySelector('h1').textContent=['汉堡，新年快乐！','新的一年，也要贴贴。','汉堡，我爱你！','岁岁年年，都和你。'][mode]};
+$('letter').onclick=e=>{e.stopPropagation();mode=(mode+1)%poses.length;frame=-1;start=performance.now();boom(W*.5,H*.415,true,0,1);chime(86);$('card').querySelector('h1').textContent=['小汉堡，新年快乐！','新的一年，也要贴贴。','小汉堡，我爱你！','岁岁年年，都和你。'][mode]};
 
