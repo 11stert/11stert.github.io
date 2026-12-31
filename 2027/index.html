@@ -18,6 +18,17 @@ main{position:fixed;inset:0;isolation:isolate;overflow:hidden;touch-action:manip
 header{position:absolute;top:7%;width:100%;text-align:center;pointer-events:none;filter:drop-shadow(0 3px 4px #291452)}
 #year{width:min(54vh,65vw);height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 16px #ff945966)}
 h1{font-size:min(4.1vh,6.6vw);letter-spacing:.13em;margin:1.6vh 0 0;font-weight:800;text-shadow:0 3px #8e4164,0 0 12px #fe725c99}
+#card[data-phase="ready"]{cursor:pointer}
+#card[data-phase="ready"] h1{font-size:min(3.2vh,5.25vw);color:#fff3dc;animation:invite 2.4s ease-in-out infinite}
+#card[data-phase="turning"] h1{font-size:min(3.2vh,5.25vw);animation:leave .26s ease-in both}
+#card[data-phase="turning"] #year{animation:roll .85s .29s ease-in-out both}
+#card[data-phase="celebrating"] h1{animation:reveal .55s ease-out both}
+#card[data-phase="ready"] #letter{animation:ring 2.4s ease-out infinite}
+@keyframes invite{50%{opacity:.78;text-shadow:0 2px #8e4164,0 0 16px #ffbd7d}}
+@keyframes ring{from{box-shadow:0 0 0 0 #ffbabe99}65%,to{box-shadow:0 0 0 15px #ffbabe00}}
+@keyframes leave{to{opacity:0;transform:translateY(-.35em)}}
+@keyframes roll{0%,100%{transform:scale(1)}32%{transform:scale(.97)}70%{transform:scale(1.075);filter:drop-shadow(0 0 24px #ffc785)}}
+@keyframes reveal{from{opacity:0;transform:translateY(.6em) scale(.94)}65%{opacity:1;transform:translateY(-.06em) scale(1.025)}to{opacity:1;transform:none}}
 #cast{position:absolute;width:min(37vh,47vw);height:min(42vh,55vw);left:50%;bottom:11%;transform:translateX(-50%);filter:drop-shadow(0 4px 0 #19113c88);pointer-events:none}
 #pair,#left,#right{position:absolute;bottom:0;image-rendering:pixelated;object-fit:contain;object-position:center bottom}
 #pair{width:100%;height:100%;left:0;filter:drop-shadow(0 0 7px #ffc379aa)}
@@ -37,13 +48,13 @@ button:hover{background:#493673}button:active{scale:.93}
 </style>
 </head>
 <body>
-<main id="card" aria-label="点夜空放烟花">
+<main id="card" data-phase="ready" aria-label="轻触画面，从 2026 跨到 2027">
 <div id="land"><img class="layer" src="night-sky.webp" alt=""><img class="layer" src="night-mountains.webp" alt=""><img class="layer" src="night-watercity.webp" alt=""><img class="layer" src="bank-night.webp" alt=""><img class="layer" src="verge-night.webp" alt=""></div>
 <canvas id="sky"></canvas>
-<header><canvas id="year" width="146" height="40" aria-label="2027"></canvas><h1>小汉堡，新年快乐！</h1></header>
+<header><canvas id="year" width="146" height="40" role="img" aria-label="2026"></canvas><h1 aria-live="polite">小汉堡，点一下跨年</h1></header>
 <div id="cast"><img id="left" alt="小汉堡女孩"><canvas id="pair" width="96" height="92" aria-label="背着你一起看烟花"></canvas><img id="right" alt="冰淇淋"></div>
 <button id="sound" aria-label="开关音乐" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 5v11a4 3 0 1 0 2 2.6V9l8-2v7a4 3 0 1 0 2 2.6V2z"/><path class="slash" d="M2 2L22 22" stroke="#181347" stroke-width="4"/><path class="slash" d="M2 2L22 22" stroke="#fff4d9" stroke-width="2"/></svg></button>
 <button id="letter" aria-label="换一张合影" title="换一张合影"><svg width="62%" viewBox="0 0 13 12" shape-rendering="crispEdges"><path fill="#fff2c6" d="M2 1H5V2H6V3H7V2H8V1H11V2H12V3H13V6H12V7H11V8H10V9H9V10H8V11H7V12H6V11H5V10H4V9H3V8H2V7H1V6H0V3H1V2H2Z"/><path fill="#ff577b" d="M2 2H5V3H6V4H7V3H8V2H11V3H12V6H11V7H10V8H9V9H8V10H7V11H6V10H5V9H4V8H3V7H2V6H1V3H2Z"/><path fill="white" d="M2 3h2v1H3v1H2z"/></svg></button>
-</main><script src="friends.js"></script><script src="card.js?v=2"></script>
+</main><script src="friends.js"></script><script src="card.js?v=3"></script>
 </body></html>
 
